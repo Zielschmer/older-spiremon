@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqx4t6lg4jfm0"]
+
+[ext_resource type="Script" path="res://scripts/spit_projectil.gd" id="1_mcf6y"]
+[ext_resource type="SpriteFrames" uid="uid://brv7efn5gwqyc" path="res://animation/spit.tres" id="2_ds6uo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrqmo"]
+size = Vector2(60, 44)
+
+[node name="SpitProjectil" type="Area2D"]
+script = ExtResource("1_mcf6y")
+
+[node name="SpitSprite" type="AnimatedSprite2D" parent="."]
+z_index = 4
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_ds6uo")
+animation = &"move"
+autoplay = "move"
+
+[node name="SpitCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_hrqmo")

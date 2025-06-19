@@ -1,0 +1,229 @@
+[gd_scene load_steps=17 format=3 uid="uid://wbnueiu4l04r"]
+
+[ext_resource type="PackedScene" uid="uid://dfsrlatsxgnfi" path="res://scenes/battle_ui.tscn" id="1_03nqq"]
+[ext_resource type="Script" path="res://scripts/partner_1.gd" id="2_rsoy4"]
+[ext_resource type="SpriteFrames" uid="uid://bw4qe86cdh7jt" path="res://animation/cool_baby.tres" id="3_6di6q"]
+[ext_resource type="Script" path="res://scripts/partner_2.gd" id="4_lpqp1"]
+[ext_resource type="SpriteFrames" uid="uid://bw2sci3be1tiw" path="res://animation/cute_baby.tres" id="5_df6wg"]
+[ext_resource type="Script" path="res://scripts/enemy_1.gd" id="6_eg752"]
+[ext_resource type="SpriteFrames" uid="uid://duunnia4451oc" path="res://animation/enemy_1.tres" id="7_42x6n"]
+[ext_resource type="Script" path="res://scripts/enemy_2.gd" id="8_14mxv"]
+[ext_resource type="PackedScene" uid="uid://bs6yxl3xyyqak" path="res://scenes/player_control.tscn" id="8_cpp4i"]
+[ext_resource type="Script" path="res://scripts/e_1_life.gd" id="8_mcfef"]
+[ext_resource type="Texture2D" uid="uid://cixfgikugrau4" path="res://sprites/shield.png" id="9_4s5w8"]
+[ext_resource type="Script" path="res://scripts/e_1_shield.gd" id="10_aija7"]
+[ext_resource type="Script" path="res://scripts/e_2_life.gd" id="12_bj02x"]
+[ext_resource type="Script" path="res://scripts/e_2_shield.gd" id="12_q0jwq"]
+[ext_resource type="PackedScene" uid="uid://b521ixhxo4i42" path="res://scenes/turn_manager.tscn" id="16_gv1q8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nbvx1"]
+size = Vector2(119, 127)
+
+[node name="game" type="Node2D"]
+position = Vector2(-34, 36)
+
+[node name="player_control" parent="." instance=ExtResource("8_cpp4i")]
+offset_left = 34.0
+offset_top = 433.0
+offset_right = 1114.0
+offset_bottom = 684.0
+metadata/_edit_use_anchors_ = true
+
+[node name="partner_1" type="CharacterBody2D" parent="."]
+position = Vector2(328, 328)
+motion_mode = 1
+script = ExtResource("2_rsoy4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="partner_1"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="partner_1"]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("3_6di6q")
+animation = &"idle"
+
+[node name="partner_2" type="CharacterBody2D" parent="."]
+position = Vector2(169, 180)
+motion_mode = 1
+script = ExtResource("4_lpqp1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="partner_2"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="partner_2"]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5_df6wg")
+animation = &"hurt"
+
+[node name="enemy_1" type="CharacterBody2D" parent="."]
+position = Vector2(826, 180)
+script = ExtResource("6_eg752")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_1"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy_1"]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("7_42x6n")
+animation = &"opening_mouth"
+
+[node name="E1_life" type="ProgressBar" parent="enemy_1"]
+offset_left = -62.0
+offset_top = 72.0
+offset_right = 187.0
+offset_bottom = 99.0
+scale = Vector2(0.5, 0.5)
+max_value = 30.0
+step = 1.0
+value = 30.0
+rounded = true
+show_percentage = false
+script = ExtResource("8_mcfef")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="enemy_1/E1_life"]
+z_index = 1
+layout_mode = 0
+offset_left = 102.0
+offset_right = 147.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="E1_shield" type="Sprite2D" parent="enemy_1"]
+texture_filter = 1
+position = Vector2(-85, 76)
+texture = ExtResource("9_4s5w8")
+script = ExtResource("10_aija7")
+
+[node name="Label" type="Label" parent="enemy_1/E1_shield"]
+z_index = 1
+texture_filter = 2
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="enemy_1"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -59.0
+offset_top = -64.0
+offset_right = 60.0
+offset_bottom = 64.0
+metadata/_edit_use_anchors_ = true
+
+[node name="IntentIcon" type="TextureRect" parent="enemy_1"]
+offset_left = -16.0
+offset_top = -106.0
+offset_right = 16.0
+offset_bottom = -74.0
+metadata/_edit_use_anchors_ = true
+
+[node name="IntentValue" type="Label" parent="enemy_1"]
+offset_left = 30.0
+offset_top = -102.0
+offset_right = 60.0
+offset_bottom = -72.0
+metadata/_edit_use_anchors_ = true
+
+[node name="enemy_2" type="CharacterBody2D" parent="."]
+position = Vector2(966, 328)
+script = ExtResource("8_14mxv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_2"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy_2"]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("7_42x6n")
+animation = &"idle"
+
+[node name="E2_life" type="ProgressBar" parent="enemy_2"]
+offset_left = -62.0
+offset_top = 72.0
+offset_right = 187.0
+offset_bottom = 99.0
+scale = Vector2(0.5, 0.5)
+max_value = 30.0
+step = 1.0
+value = 30.0
+rounded = true
+show_percentage = false
+script = ExtResource("12_bj02x")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="enemy_2/E2_life"]
+z_index = 1
+layout_mode = 0
+offset_left = 102.0
+offset_right = 147.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="E2_shield" type="Sprite2D" parent="enemy_2"]
+texture_filter = 1
+position = Vector2(-85, 76)
+texture = ExtResource("9_4s5w8")
+script = ExtResource("12_q0jwq")
+
+[node name="Label" type="Label" parent="enemy_2/E2_shield"]
+z_index = 1
+texture_filter = 2
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="enemy_2"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 60.0
+offset_bottom = 64.0
+metadata/_edit_use_anchors_ = true
+
+[node name="IntentIcon" type="TextureRect" parent="enemy_2"]
+offset_left = -16.0
+offset_top = -106.0
+offset_right = 16.0
+offset_bottom = -74.0
+metadata/_edit_use_anchors_ = true
+
+[node name="IntentValue" type="Label" parent="enemy_2"]
+offset_left = 30.0
+offset_top = -102.0
+offset_right = 60.0
+offset_bottom = -72.0
+metadata/_edit_use_anchors_ = true
+
+[node name="battle_UI" parent="." instance=ExtResource("1_03nqq")]
+metadata/_edit_use_anchors_ = true
+
+[node name="turn_manager" parent="." instance=ExtResource("16_gv1q8")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(574, 324)
+
+[connection signal="mouse_entered" from="enemy_1/Control" to="enemy_1" method="_on_control_mouse_entered"]
+[connection signal="mouse_exited" from="enemy_1/Control" to="enemy_1" method="_on_control_mouse_exited"]
+[connection signal="mouse_entered" from="enemy_2/Control" to="enemy_2" method="_on_control_mouse_entered"]
+[connection signal="mouse_exited" from="enemy_2/Control" to="enemy_2" method="_on_control_mouse_exited"]

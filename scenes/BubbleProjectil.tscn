@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c7v4tajrwtilv"]
+
+[ext_resource type="Script" path="res://scripts/bubble_projectil.gd" id="1_avc24"]
+[ext_resource type="SpriteFrames" uid="uid://chapfvfmafngv" path="res://animation/bubbles.tres" id="1_dwpfj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrqmo"]
+size = Vector2(28, 17)
+
+[node name="BubbleProjectil" type="Area2D"]
+script = ExtResource("1_avc24")
+
+[node name="BubbleSprite" type="AnimatedSprite2D" parent="."]
+z_index = 4
+texture_filter = 1
+position = Vector2(16, 16)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("1_dwpfj")
+animation = &"move"
+autoplay = "move"
+
+[node name="BubbleCollision" type="CollisionShape2D" parent="."]
+position = Vector2(17, 15.5)
+shape = SubResource("RectangleShape2D_hrqmo")

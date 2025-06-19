@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://d04irlxpffyrv"]
+
+[ext_resource type="Script" path="res://scripts/shield_up.gd" id="1_j6cly"]
+[ext_resource type="SpriteFrames" uid="uid://de3gmj10ii37b" path="res://animation/shield_up.tres" id="2_jpg37"]
+
+[node name="ShieldUp" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+scale = Vector2(4, 4)
+script = ExtResource("1_j6cly")
+
+[node name="ShieldUpSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_jpg37")
+autoplay = "default"

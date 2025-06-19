@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://b6rlhnannepij"]
+
+[ext_resource type="Texture2D" uid="uid://bgkbeabq2qjku" path="res://sprites/cards/cool_shield_bash.png" id="1_bupdm"]
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="2_51kc5"]
+
+[resource]
+script = ExtResource("2_51kc5")
+name = "Shield Bash"
+cost = 1
+description = "Does 100% of you creature's shield as damage to an enemy."
+target = 2
+type = 1
+image = ExtResource("1_bupdm")

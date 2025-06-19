@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PartnerData" load_steps=3 format=3 uid="uid://dnoe6ijn8f1kk"]
+
+[ext_resource type="SpriteFrames" uid="uid://bw4qe86cdh7jt" path="res://animation/cool_baby.tres" id="1_ca30d"]
+[ext_resource type="Script" path="res://scripts/partner_data.gd" id="1_hn8fx"]
+
+[resource]
+script = ExtResource("1_hn8fx")
+hp = 30
+mp = 3
+attack = 5
+defense = 5
+magic = 3
+type = 1
+image = ExtResource("1_ca30d")

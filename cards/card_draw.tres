@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://cx18jje2h4xbr"]
+
+[ext_resource type="Texture2D" uid="uid://cvw43usl8v8st" path="res://sprites/cards/card_draw_three.png" id="1_ue4as"]
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="2_er33l"]
+
+[resource]
+script = ExtResource("2_er33l")
+name = "Draw Three"
+cost = 2
+description = "Draw 3 cards."
+target = 0
+type = 0
+image = ExtResource("1_ue4as")

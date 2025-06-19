@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2ndu5snsia8g"]
+
+[ext_resource type="Script" path="res://scripts/tackle_clone.gd" id="1_kqmdg"]
+[ext_resource type="Texture2D" uid="uid://dlhxfx1jbcrah" path="res://sprites/shadow.png" id="2_17s68"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwiuq"]
+size = Vector2(128, 129)
+
+[node name="TackleClone" type="Area2D"]
+script = ExtResource("1_kqmdg")
+
+[node name="TackleCloneShadow" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = -32.0
+offset_top = 32.0
+offset_bottom = 64.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_17s68")
+
+[node name="TackleCloneSprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+animation = &""
+
+[node name="TackleCloneCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_lwiuq")

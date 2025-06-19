@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dv4io4uif8vb5"]
+
+[ext_resource type="Script" path="res://scripts/turn_manager.gd" id="1_xrm5q"]
+
+[node name="TurnManager" type="Node"]
+script = ExtResource("1_xrm5q")

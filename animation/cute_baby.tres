@@ -1,0 +1,184 @@
+[gd_resource type="SpriteFrames" load_steps=18 format=3 uid="uid://bw2sci3be1tiw"]
+
+[ext_resource type="Texture2D" uid="uid://c43eecd3yv3sq" path="res://sprites/cute_baby_open_mouth.png" id="1_52gji"]
+[ext_resource type="Texture2D" uid="uid://kepuejt6q6mn" path="res://sprites/cute_baby_elongated.png" id="2_1unlf"]
+[ext_resource type="Texture2D" uid="uid://bix7hcca3o2gw" path="res://sprites/cute_baby.png" id="3_st8kk"]
+[ext_resource type="Texture2D" uid="uid://dmnamnfuarde5" path="res://sprites/cute_baby_die_4.png" id="4_i2hn6"]
+[ext_resource type="Texture2D" uid="uid://bsa74lnwed48p" path="res://sprites/cute_baby_die_1.png" id="5_5omj6"]
+[ext_resource type="Texture2D" uid="uid://cp24hgqgdddno" path="res://sprites/cute_baby_die_2.png" id="6_1odmp"]
+[ext_resource type="Texture2D" uid="uid://bsy2xuyxdn6ey" path="res://sprites/cute_baby_die_3.png" id="7_7c0yv"]
+[ext_resource type="Texture2D" uid="uid://cvvnb2ful8yca" path="res://sprites/cute_baby_hurt_1.png" id="8_1pkh5"]
+[ext_resource type="Texture2D" uid="uid://h4qrb51it1q" path="res://sprites/cute_baby_hurt_2.png" id="9_jn7vf"]
+[ext_resource type="Texture2D" uid="uid://bvtex44fe3wrw" path="res://sprites/cute_baby_hurt_3.png" id="10_q5ruy"]
+[ext_resource type="Texture2D" uid="uid://b2ahlq8ytgwkd" path="res://sprites/cute_baby_squashed.png" id="11_dkdbq"]
+[ext_resource type="Texture2D" uid="uid://dtmidbiotvhk" path="res://sprites/cute_baby_wink_1.png" id="12_2odsu"]
+[ext_resource type="Texture2D" uid="uid://c0a2is8mu52ua" path="res://sprites/cute_baby_light_1.png" id="12_voyl4"]
+[ext_resource type="Texture2D" uid="uid://du2dar6mj1srt" path="res://sprites/cute_baby_light_2.png" id="13_ib40t"]
+[ext_resource type="Texture2D" uid="uid://ffnu1e1ueywy" path="res://sprites/cute_baby_wink_2.png" id="13_k3frm"]
+[ext_resource type="Texture2D" uid="uid://d08u2076skkcl" path="res://sprites/cute_baby_wink_3.png" id="14_1g8by"]
+[ext_resource type="Texture2D" uid="uid://x8wu0a7wvekt" path="res://sprites/cute_baby_light_3.png" id="14_emkab"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_52gji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1unlf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}],
+"loop": false,
+"name": &"closing_mouth",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5omj6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1odmp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7c0yv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i2hn6")
+}],
+"loop": false,
+"name": &"die",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1pkh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jn7vf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_q5ruy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jn7vf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1pkh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1unlf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dkdbq")
+}],
+"loop": true,
+"name": &"icon",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1unlf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dkdbq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_emkab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ib40t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_voyl4")
+}],
+"loop": false,
+"name": &"light_back",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1unlf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_52gji")
+}],
+"loop": false,
+"name": &"opening_mouth",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_voyl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ib40t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_emkab")
+}],
+"loop": false,
+"name": &"turn_light",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_2odsu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_k3frm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_1g8by")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_k3frm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_2odsu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_st8kk")
+}],
+"loop": false,
+"name": &"wink",
+"speed": 7.0
+}]

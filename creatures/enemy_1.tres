@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3 uid="uid://da6lvmc83vn5i"]
+
+[ext_resource type="Script" path="res://scripts/enemy_data.gd" id="1_rr83m"]
+[ext_resource type="SpriteFrames" uid="uid://duunnia4451oc" path="res://animation/enemy_1.tres" id="1_xl0t2"]
+
+[resource]
+script = ExtResource("1_rr83m")
+hp = 30
+actions = ["Attack", "Shield"]
+image = ExtResource("1_xl0t2")

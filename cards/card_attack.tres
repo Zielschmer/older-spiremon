@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://btbjnq2t7axi"]
+
+[ext_resource type="Texture2D" uid="uid://damn4fxdvhngu" path="res://sprites/cards/card_attack.png" id="1_0jcet"]
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1_th36c"]
+
+[resource]
+script = ExtResource("1_th36c")
+name = "Attack"
+cost = 1
+description = "Does 100% of the creature's attack as damage to an enemy."
+target = 2
+type = 0
+image = ExtResource("1_0jcet")

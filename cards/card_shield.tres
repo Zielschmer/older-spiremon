@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://dqbs2tst75dfr"]
+
+[ext_resource type="Texture2D" uid="uid://bcqj08dciwem6" path="res://sprites/cards/card_shield.png" id="1_r23cb"]
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="2_3a2fn"]
+
+[resource]
+script = ExtResource("2_3a2fn")
+name = "Shield"
+cost = 1
+description = "Uses 100% of the creature's defense as shield."
+target = 0
+type = 0
+image = ExtResource("1_r23cb")

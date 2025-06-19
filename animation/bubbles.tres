@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3 uid="uid://chapfvfmafngv"]
+
+[ext_resource type="Texture2D" uid="uid://b2m38qilrvsb5" path="res://sprites/bubble_pop_1.png" id="1_axhdp"]
+[ext_resource type="Texture2D" uid="uid://c4of7yjcj231m" path="res://sprites/bubble_pop_2.png" id="2_0moey"]
+[ext_resource type="Texture2D" uid="uid://bv0jbrwa4l5dp" path="res://sprites/bubble_pop_3.png" id="3_0kg20"]
+[ext_resource type="Texture2D" uid="uid://bjvhb08ylr4sg" path="res://sprites/bubble_1.png" id="4_s4or2"]
+[ext_resource type="Texture2D" uid="uid://d4iyeseooehxc" path="res://sprites/bubble_2.png" id="5_g5wc0"]
+[ext_resource type="Texture2D" uid="uid://c1i04veg7gbhd" path="res://sprites/bubble_3.png" id="6_scdaw"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axhdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0moey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0kg20")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_s4or2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g5wc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_scdaw")
+}],
+"loop": true,
+"name": &"move",
+"speed": 7.0
+}]

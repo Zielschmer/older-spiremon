@@ -1,0 +1,135 @@
+[gd_scene load_steps=7 format=3 uid="uid://dm6t8d6gv30uk"]
+
+[ext_resource type="Script" path="res://scripts/player_control.gd" id="1_7p2wf"]
+[ext_resource type="Script" path="res://scripts/hand.gd" id="2_ronj3"]
+[ext_resource type="Script" path="res://scripts/deck.gd" id="3_o234o"]
+[ext_resource type="Script" path="res://scripts/cemetery.gd" id="4_orlso"]
+[ext_resource type="Script" path="res://scripts/end_button.gd" id="5_tpavv"]
+[ext_resource type="Script" path="res://scripts/change_partner_button.gd" id="6_24d0n"]
+
+[node name="PlayerControl" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 468.0
+offset_right = 1081.0
+offset_bottom = 719.0
+script = ExtResource("1_7p2wf")
+metadata/_edit_horizontal_guides_ = [607.0]
+metadata/_edit_vertical_guides_ = [-122.0]
+
+[node name="Hand" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(920, 0)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 10.0
+offset_right = 992.0
+offset_bottom = 230.0
+alignment = 1
+script = ExtResource("2_ronj3")
+
+[node name="Deck" type="Panel" parent="."]
+layout_mode = 2
+offset_left = 18.0
+offset_top = 117.0
+offset_right = 68.0
+offset_bottom = 167.0
+tooltip_text = "Your deck. All the cards you can draw stay here. Is reflushed when you no longer have cards to draw."
+script = ExtResource("3_o234o")
+
+[node name="TittleLabel" type="Label" parent="Deck"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -52.0
+offset_right = 25.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Deck
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeckLabel" type="Label" parent="Deck"]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cemetery" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1009.0
+offset_top = 117.0
+offset_right = 1059.0
+offset_bottom = 167.0
+tooltip_text = "Your discard pile. All cards played or discard stay here until your deck is reflushed."
+script = ExtResource("4_orlso")
+
+[node name="TittleLabel" type="Label" parent="Cemetery"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -29.5
+offset_top = -52.0
+offset_right = 29.5
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Discard
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CemeteryLabel" type="Label" parent="Cemetery"]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndTurnButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.23
+anchor_right = 0.23
+offset_left = 745.27
+offset_top = 208.0
+offset_right = 823.27
+offset_bottom = 239.0
+size_flags_horizontal = 10
+size_flags_vertical = 8
+size_flags_stretch_ratio = 17.77
+tooltip_text = "End your turn."
+text = "End Turn"
+script = ExtResource("5_tpavv")
+
+[node name="ChangePartnerButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.23
+anchor_right = 0.23
+offset_left = 745.27
+offset_top = 172.0
+offset_right = 823.27
+offset_bottom = 203.0
+size_flags_horizontal = 10
+size_flags_vertical = 8
+size_flags_stretch_ratio = 17.77
+tooltip_text = "Change ther partner in command (TAB)."
+text = "Partner"
+script = ExtResource("6_24d0n")
+
+[connection signal="pressed" from="EndTurnButton" to="EndTurnButton" method="_on_pressed"]
+[connection signal="pressed" from="ChangePartnerButton" to="ChangePartnerButton" method="_on_pressed"]

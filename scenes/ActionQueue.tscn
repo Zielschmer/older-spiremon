@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://s7rvu5cayrp4"]
+
+[ext_resource type="Script" path="res://scripts/action_queue.gd" id="1_u5ne0"]
+[ext_resource type="Script" path="res://scripts/card_dictionary.gd" id="2_qtqvj"]
+[ext_resource type="Script" path="res://scripts/action_dictionary.gd" id="3_fsf8f"]
+
+[node name="ActionQueue" type="Node"]
+script = ExtResource("1_u5ne0")
+
+[node name="CardDictionary" type="Node" parent="."]
+script = ExtResource("2_qtqvj")
+
+[node name="ActionDictionary" type="Node" parent="."]
+script = ExtResource("3_fsf8f")

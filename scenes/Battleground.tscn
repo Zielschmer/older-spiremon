@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3 uid="uid://ci5tvcjpn5uke"]
+
+[ext_resource type="Script" path="res://scripts/player_area.gd" id="1_atd1h"]
+[ext_resource type="Script" path="res://scripts/battleground_line.gd" id="2_ftlt6"]
+[ext_resource type="Script" path="res://scripts/enemy_area.gd" id="3_tlmxn"]
+
+[node name="Battleground" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 80.0
+offset_right = 1080.0
+offset_bottom = 470.0
+
+[node name="PlayerArea" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 400.0
+offset_bottom = 390.0
+script = ExtResource("1_atd1h")
+
+[node name="Frontline" type="Control" parent="PlayerArea"]
+anchors_preset = 0
+offset_left = 200.0
+offset_right = 400.0
+offset_bottom = 390.0
+pivot_offset = Vector2(100, 195)
+script = ExtResource("2_ftlt6")
+
+[node name="Backline" type="Control" parent="PlayerArea"]
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 390.0
+pivot_offset = Vector2(100, 195)
+script = ExtResource("2_ftlt6")
+
+[node name="EnemyArea" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 680.0
+offset_right = 1080.0
+offset_bottom = 390.0
+script = ExtResource("3_tlmxn")
+
+[node name="Frontline" type="Control" parent="EnemyArea"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 390.0
+pivot_offset = Vector2(100, 195)
+script = ExtResource("2_ftlt6")
+
+[node name="Backline" type="Control" parent="EnemyArea"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 200.0
+offset_right = 400.0
+offset_bottom = 390.0
+pivot_offset = Vector2(100, 195)
+script = ExtResource("2_ftlt6")

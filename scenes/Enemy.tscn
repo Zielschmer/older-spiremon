@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlh6i8k00o5f8"]
+
+[ext_resource type="PackedScene" uid="uid://4b04pbim63ff" path="res://scenes/Creature.tscn" id="1_3oyvn"]
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="2_7hgcw"]
+
+[node name="Creature" instance=ExtResource("1_3oyvn")]
+script = ExtResource("2_7hgcw")

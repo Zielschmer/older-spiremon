@@ -1,0 +1,170 @@
+[gd_scene load_steps=17 format=3 uid="uid://wbnueiu4l04r"]
+
+[ext_resource type="PackedScene" uid="uid://dfsrlatsxgnfi" path="res://scenes/battle_ui.tscn" id="1_03nqq"]
+[ext_resource type="Script" path="res://scripts/partner_1.gd" id="2_rsoy4"]
+[ext_resource type="Texture2D" uid="uid://guq3ewp7rt2s" path="res://sprites/cool_baby.png" id="3_hax48"]
+[ext_resource type="Script" path="res://scripts/partner_2.gd" id="4_lpqp1"]
+[ext_resource type="Texture2D" uid="uid://bix7hcca3o2gw" path="res://sprites/cute_baby.png" id="4_omiqv"]
+[ext_resource type="Script" path="res://scripts/enemy_1.gd" id="6_eg752"]
+[ext_resource type="Texture2D" uid="uid://dw6nq7s550oyq" path="res://sprites/enemy_1.png" id="6_ikryl"]
+[ext_resource type="Script" path="res://scripts/enemy_2.gd" id="8_14mxv"]
+[ext_resource type="PackedScene" uid="uid://bs6yxl3xyyqak" path="res://scenes/player_control.tscn" id="8_cpp4i"]
+[ext_resource type="Script" path="res://scripts/e_1_life.gd" id="8_mcfef"]
+[ext_resource type="Texture2D" uid="uid://cixfgikugrau4" path="res://sprites/shield.png" id="9_4s5w8"]
+[ext_resource type="Script" path="res://scripts/e_1_shield.gd" id="10_aija7"]
+[ext_resource type="Script" path="res://scripts/e_2_life.gd" id="12_bj02x"]
+[ext_resource type="Script" path="res://scripts/e_2_shield.gd" id="12_q0jwq"]
+[ext_resource type="PackedScene" uid="uid://b521ixhxo4i42" path="res://scenes/turn_manager.tscn" id="16_gv1q8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nbvx1"]
+size = Vector2(119, 127)
+
+[node name="game" type="Node2D"]
+
+[node name="player_control" parent="." instance=ExtResource("8_cpp4i")]
+offset_left = -1.0
+offset_right = 1150.0
+
+[node name="partner_1" type="CharacterBody2D" parent="."]
+position = Vector2(262, 328)
+motion_mode = 1
+script = ExtResource("2_rsoy4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="partner_1"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="Sprite2D" type="Sprite2D" parent="partner_1"]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("3_hax48")
+
+[node name="partner_2" type="CharacterBody2D" parent="."]
+position = Vector2(103, 180)
+motion_mode = 1
+script = ExtResource("4_lpqp1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="partner_2"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="Sprite2D" type="Sprite2D" parent="partner_2"]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("4_omiqv")
+
+[node name="enemy_1" type="CharacterBody2D" parent="."]
+position = Vector2(760, 180)
+script = ExtResource("6_eg752")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_1"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="Sprite2D" type="Sprite2D" parent="enemy_1"]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("6_ikryl")
+
+[node name="E1_life" type="ProgressBar" parent="enemy_1"]
+offset_left = -62.0
+offset_top = -83.0
+offset_right = 187.0
+offset_bottom = -56.0
+scale = Vector2(0.5, 0.5)
+max_value = 30.0
+step = 1.0
+value = 30.0
+rounded = true
+show_percentage = false
+script = ExtResource("8_mcfef")
+
+[node name="Label" type="Label" parent="enemy_1/E1_life"]
+z_index = 1
+layout_mode = 0
+offset_left = 102.0
+offset_right = 147.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="E1_shield" type="Sprite2D" parent="enemy_1"]
+texture_filter = 1
+position = Vector2(85, -74)
+texture = ExtResource("9_4s5w8")
+script = ExtResource("10_aija7")
+
+[node name="Label" type="Label" parent="enemy_1/E1_shield"]
+z_index = 1
+texture_filter = 2
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="enemy_2" type="CharacterBody2D" parent="."]
+position = Vector2(900, 328)
+script = ExtResource("8_14mxv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_2"]
+shape = SubResource("RectangleShape2D_nbvx1")
+
+[node name="Sprite2D" type="Sprite2D" parent="enemy_2"]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("6_ikryl")
+
+[node name="E2_life" type="ProgressBar" parent="enemy_2"]
+offset_left = -62.0
+offset_top = -83.0
+offset_right = 187.0
+offset_bottom = -56.0
+scale = Vector2(0.5, 0.5)
+max_value = 30.0
+step = 1.0
+value = 30.0
+rounded = true
+show_percentage = false
+script = ExtResource("12_bj02x")
+
+[node name="Label" type="Label" parent="enemy_2/E2_life"]
+z_index = 1
+layout_mode = 0
+offset_left = 102.0
+offset_right = 147.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="E2_shield" type="Sprite2D" parent="enemy_2"]
+texture_filter = 1
+position = Vector2(85, -74)
+texture = ExtResource("9_4s5w8")
+script = ExtResource("12_q0jwq")
+
+[node name="Label" type="Label" parent="enemy_2/E2_shield"]
+z_index = 1
+texture_filter = 2
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="battle_UI" parent="." instance=ExtResource("1_03nqq")]
+
+[node name="turn_manager" parent="." instance=ExtResource("16_gv1q8")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[connection signal="in_turn" from="player_control" to="turn_manager" method="_on_player_control_in_turn"]
+[connection signal="turn_ended" from="player_control" to="turn_manager" method="_on_player_control_turn_ended"]
+[connection signal="end_turn" from="enemy_1" to="turn_manager" method="_on_enemy_1_end_turn"]
+[connection signal="in_turn" from="enemy_1" to="turn_manager" method="_on_enemy_1_in_turn"]
+[connection signal="end_turn" from="enemy_2" to="turn_manager" method="_on_enemy_2_end_turn"]
+[connection signal="in_turn" from="enemy_2" to="turn_manager" method="_on_enemy_2_in_turn"]

@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3 uid="uid://3o6ai5or2dxu"]
+
+[ext_resource type="Texture2D" uid="uid://bwep673m5qh7j" path="res://sprites/hearts_pop_1.png" id="1_ty6sr"]
+[ext_resource type="Texture2D" uid="uid://dy46e04kj4duk" path="res://sprites/hearts_pop_2.png" id="2_4oxq4"]
+[ext_resource type="Texture2D" uid="uid://bfdapifw8sxnb" path="res://sprites/hearts_pop_3.png" id="3_ofxvk"]
+[ext_resource type="Texture2D" uid="uid://lc1bveglmyv0" path="res://sprites/hearts_1.png" id="4_g1wp4"]
+[ext_resource type="Texture2D" uid="uid://cutk3oi20wgbj" path="res://sprites/hearts_2.png" id="5_wtxwm"]
+[ext_resource type="Texture2D" uid="uid://blwi2tvfinphw" path="res://sprites/hearts_3.png" id="6_xebut"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ty6sr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4oxq4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ofxvk")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_g1wp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wtxwm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xebut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wtxwm")
+}],
+"loop": true,
+"name": &"move",
+"speed": 7.0
+}]

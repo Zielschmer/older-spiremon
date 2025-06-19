@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://vsa5vua73ok7"]
+
+[ext_resource type="Texture2D" uid="uid://b7tugofoo2mpy" path="res://sprites/cards/card_inversion.png" id="1_1jk1y"]
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="2_fwe82"]
+
+[resource]
+script = ExtResource("2_fwe82")
+name = "Inversion"
+cost = 1
+description = "Invert your backline and frontline."
+target = 0
+type = 0
+image = ExtResource("1_1jk1y")

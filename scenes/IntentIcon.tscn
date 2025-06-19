@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2kndftoq5w73"]
+
+[ext_resource type="Script" path="res://scripts/intent_icon.gd" id="1_1fvyu"]
+
+[node name="IntentIcon" type="TextureRect"]
+offset_left = -16.0
+offset_top = -96.0
+offset_right = 16.0
+offset_bottom = -64.0
+script = ExtResource("1_1fvyu")
+metadata/_edit_use_anchors_ = true
+
+[node name="IntentLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 4.0
+offset_right = 70.0
+offset_bottom = 34.0
+metadata/_edit_use_anchors_ = true

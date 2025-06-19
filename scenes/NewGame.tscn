@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://bgvehn7a6gu7a"]
+
+[ext_resource type="Script" path="res://scripts/new_game.gd" id="1_4oqpf"]
+[ext_resource type="PackedScene" uid="uid://dv4io4uif8vb5" path="res://scenes/TurnManager.tscn" id="1_evdln"]
+[ext_resource type="PackedScene" uid="uid://s7rvu5cayrp4" path="res://scenes/ActionQueue.tscn" id="2_s5kf2"]
+[ext_resource type="PackedScene" uid="uid://ci5tvcjpn5uke" path="res://scenes/Battleground.tscn" id="4_bh64t"]
+[ext_resource type="PackedScene" uid="uid://bax0expu4rxcp" path="res://scenes/BattleUi.tscn" id="4_gov5e"]
+[ext_resource type="PackedScene" uid="uid://dm6t8d6gv30uk" path="res://scenes/PlayerControl.tscn" id="5_eiomm"]
+[ext_resource type="Texture2D" uid="uid://0u8q1nnq25w5" path="res://sprites/background.png" id="7_icys6"]
+[ext_resource type="Script" path="res://scripts/camera_2d.gd" id="8_rdmts"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="9_hr85k"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_4oqpf")
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -4
+texture_filter = 1
+offset_right = 270.0
+offset_bottom = 180.0
+scale = Vector2(4, 4)
+texture = ExtResource("7_icys6")
+
+[node name="TurnManager" parent="." instance=ExtResource("1_evdln")]
+
+[node name="ActionQueue" parent="." instance=ExtResource("2_s5kf2")]
+
+[node name="Battleground" parent="." instance=ExtResource("4_bh64t")]
+
+[node name="BattleUi" parent="." instance=ExtResource("4_gov5e")]
+
+[node name="PlayerControl" parent="." instance=ExtResource("5_eiomm")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(540, 360)
+script = ExtResource("8_rdmts")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 2
+visible = false
+script = ExtResource("9_hr85k")
+
+[node name="Panel" type="Panel" parent="HUD"]
+offset_right = 1080.0
+offset_bottom = 720.0
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -210.0
+offset_right = 200.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(200, 50)
+theme_override_font_sizes/font_size = 80
+text = "GAME OVER"
+
+[node name="RestartButton" type="Button" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -80.0
+offset_right = 50.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -30.0
+offset_right = 50.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit
+"
+
+[connection signal="pressed" from="HUD/RestartButton" to="HUD" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="HUD/QuitButton" to="HUD" method="_on_quit_button_pressed"]

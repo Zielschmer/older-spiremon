@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://bgvehn7a6gu7a"]
+
+[ext_resource type="Script" path="res://scripts/battleground.gd" id="1_eticd"]
+[ext_resource type="PackedScene" uid="uid://dv4io4uif8vb5" path="res://scenes/TurnManager.tscn" id="1_evdln"]
+[ext_resource type="PackedScene" uid="uid://drpw42n25xp1u" path="res://scenes/Partner.tscn" id="2_n046g"]
+[ext_resource type="Script" path="res://scripts/action_queue.gd" id="2_xwyi0"]
+[ext_resource type="PackedScene" uid="uid://dlh6i8k00o5f8" path="res://scenes/Enemy.tscn" id="3_c48dd"]
+[ext_resource type="Script" path="res://scripts/dictionary.gd" id="3_it5vk"]
+[ext_resource type="PackedScene" uid="uid://bax0expu4rxcp" path="res://scenes/BattleUi.tscn" id="4_gov5e"]
+[ext_resource type="PackedScene" uid="uid://dm6t8d6gv30uk" path="res://scenes/PlayerControl.tscn" id="5_eiomm"]
+
+[node name="Game" type="Node2D"]
+
+[node name="TurnManager" parent="." instance=ExtResource("1_evdln")]
+
+[node name="ActionQueue" type="Node" parent="."]
+script = ExtResource("2_xwyi0")
+
+[node name="Dictionary" type="Node" parent="ActionQueue"]
+script = ExtResource("3_it5vk")
+
+[node name="Battleground" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 80.0
+offset_right = 1080.0
+offset_bottom = 470.0
+script = ExtResource("1_eticd")
+partner_scene = ExtResource("2_n046g")
+enemy_scene = ExtResource("3_c48dd")
+
+[node name="PlayerArea" type="Control" parent="Battleground"]
+anchors_preset = 0
+offset_right = 540.0
+offset_bottom = 390.0
+
+[node name="Frontline" type="Control" parent="Battleground/PlayerArea"]
+anchors_preset = 0
+offset_left = 270.0
+offset_right = 540.0
+offset_bottom = 390.0
+
+[node name="Backline" type="Control" parent="Battleground/PlayerArea"]
+anchors_preset = 0
+offset_right = 270.0
+offset_bottom = 390.0
+
+[node name="EnemyArea" type="Control" parent="Battleground"]
+anchors_preset = 0
+offset_left = 540.0
+offset_right = 1080.0
+offset_bottom = 390.0
+
+[node name="Frontline" type="Control" parent="Battleground/EnemyArea"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 270.0
+offset_bottom = 390.0
+
+[node name="Backline" type="Control" parent="Battleground/EnemyArea"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 270.0
+offset_right = 540.0
+offset_bottom = 390.0
+
+[node name="BattleUi" parent="." instance=ExtResource("4_gov5e")]
+
+[node name="PlayerControl" parent="." instance=ExtResource("5_eiomm")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(540, 360)

@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://c5n4foaa2chmr"]
+
+[ext_resource type="Script" path="res://scripts/card.gd" id="1_hdk1u"]
+[ext_resource type="Script" path="res://scripts/card_area.gd" id="2_8j3f6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41vyg"]
+size = Vector2(300, 400)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4ny2v"]
+load_path = "res://.godot/imported/card_attack.png-a409553b79505ae5a578981d977eff93.ctex"
+
+[node name="Card" type="Control" groups=["cards"]]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 180.0
+offset_bottom = 240.0
+script = ExtResource("1_hdk1u")
+
+[node name="CardArea" type="Area2D" parent="."]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("2_8j3f6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardArea"]
+position = Vector2(150, 200)
+shape = SubResource("RectangleShape2D_41vyg")
+
+[node name="CardImage" type="TextureRect" parent="CardArea"]
+offset_right = 300.0
+offset_bottom = 400.0
+texture = SubResource("CompressedTexture2D_4ny2v")
+
+[node name="NameLabel" type="Label" parent="CardArea"]
+offset_left = 60.0
+offset_right = 240.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "Default"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CostLabel" type="Label" parent="CardArea"]
+offset_left = 250.0
+offset_top = 350.0
+offset_right = 280.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="CardArea"]
+offset_left = 20.0
+offset_top = 225.0
+offset_right = 280.0
+offset_bottom = 345.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="mouse_entered" from="." to="CardArea" method="_on_card_mouse_entered"]
+[connection signal="mouse_exited" from="." to="CardArea" method="_on_card_mouse_exited"]

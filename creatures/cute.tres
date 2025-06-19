@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PartnerData" load_steps=3 format=3 uid="uid://dnfilelvc2r2t"]
+
+[ext_resource type="SpriteFrames" uid="uid://bw2sci3be1tiw" path="res://animation/cute_baby.tres" id="1_4214c"]
+[ext_resource type="Script" path="res://scripts/partner_data.gd" id="2_xc4ct"]
+
+[resource]
+script = ExtResource("2_xc4ct")
+hp = 25
+mp = 3
+attack = 4
+defense = 3
+magic = 6
+type = 2
+image = ExtResource("1_4214c")

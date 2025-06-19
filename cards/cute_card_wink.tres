@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://cfrltofkrgsh"]
+
+[ext_resource type="Texture2D" uid="uid://84q7g3laxmrn" path="res://sprites/cards/cute_card_wink.png" id="1_got5h"]
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="2_eces4"]
+
+[resource]
+script = ExtResource("2_eces4")
+name = "Wink"
+cost = 2
+description = "Does 150% of the creature's magic as damage to the backline."
+target = 4
+type = 2
+image = ExtResource("1_got5h")
