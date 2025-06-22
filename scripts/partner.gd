@@ -1,9 +1,9 @@
 extends "res://scripts/creature.gd"
 
-
 #Status
 var max_mp = 0
 var current_mp = 0
+var partner_type : PartnerData.PartnerType
 
 var attack = 0
 var defense = 0
@@ -67,6 +67,7 @@ func load_data(partner_data: PartnerData):
 	defense = partner_data.defense
 	magic = partner_data.magic
 	type = partner_data.type
+	partner_type = partner_data.partner_type
 	Sprite.sprite_frames = partner_data.image
 	Sprite.play("idle")
 	HpBar.update()

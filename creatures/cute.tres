@@ -12,3 +12,4 @@ defense = 3
 magic = 6
 type = 2
 image = ExtResource("1_4214c")
+partner_type = 1

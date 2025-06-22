@@ -13,4 +13,4 @@ func _ready():
 func update() -> void:
 	max_value = Parent.selected_partner.max_hp
 	value = Parent.selected_partner.current_hp
-	ChildLabel.text = "%d / %d" % [Parent.selected_partner.current_hp, Parent.selected_partner.max_hp]
+	ChildLabel.text = "%d / %d" % [value, max_value]

@@ -16,7 +16,7 @@ func _ready():
 func update() -> void:
 	max_value = Parent.selected_partner.max_mp
 	value = Parent.selected_partner.current_mp
-	ChildLabel.text = "%d / %d" % [Parent.selected_partner.current_mp, Parent.selected_partner.max_mp]
+	ChildLabel.text = "%d / %d" % [value, max_value]
 
 func mp_check(cost):
 	if cost <= value:

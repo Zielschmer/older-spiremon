@@ -19,7 +19,7 @@ func _ready():
 	SignalBus.initial_partner.connect(change_partner)
 	SignalBus.player_turn.connect(player_turn)
 	SignalBus.changed_partner_click.connect(change_partner)
-
+ 
 func next_turn():
 	if turn_order.is_empty():
 		print("No entities in turn order.")
@@ -59,8 +59,14 @@ func sub_partner(entity):
 	for partner in active_partner:
 		if partner == entity:
 			active_partner.erase(partner)
+			
+		if current_active_index >= active_partner.size():
+			current_active_index = 0
+
 	if active_partner.size() > 0:
 		change_partner(null)
+	else:
+		current_active_index = 0  
 	
 
 func _input(event):
@@ -69,8 +75,11 @@ func _input(event):
 			change_partner(null)
 
 func change_partner(partner):
+	if active_partner.is_empty():
+		print("No active partners available.")
+		return
+	
 	if active_partner[current_active_index] != partner:
-		current_active_index += 1
-		if current_active_index > (active_partner.size()-1):
-			current_active_index = 0
-		SignalBus.emit_signal("changed_partner", active_partner[current_active_index])
+		current_active_index = (current_active_index + 1) % active_partner.size()
+		
+	SignalBus.emit_signal("changed_partner", active_partner[current_active_index])

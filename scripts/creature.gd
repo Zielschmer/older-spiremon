@@ -22,7 +22,7 @@ func add_hp(amount):
 
 func sub_hp(amount):
 	current_hp -= amount
-	$HpBar.update()
+	HpBar.update()
 	if current_hp <= 0:
 		current_hp = 0
 		await die()
